@@ -4,7 +4,7 @@
 | --- | --- |
 | Applies to | AFRM Prototype, baseline v1.0.0 (tag, commit 1101443) and later versions |
 | Document version | 1.0 |
-| Date | 2026-11-15 |
+| Date | 15-11-2026|
 | Status | A-02, A-04 and A-05 were drafted from the requirements table and the pre-test findings.|
 
 ## Baseline note
