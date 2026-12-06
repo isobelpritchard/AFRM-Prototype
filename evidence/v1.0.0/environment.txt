@@ -1,0 +1,21 @@
+﻿Python 3.11.9
+git version 2.47.1.windows.2
+Package    Version
+---------- -------
+colorama   0.4.6
+coverage   7.18.0
+iniconfig  2.3.1
+packaging  26.4
+pip        24.0
+pluggy     1.7.0
+Pygments   2.21.0
+pytest     9.2.0
+pytest-cov 7.1.0
+setuptools 65.5.0
+
+Model      ASUS EXPERTBOOK
+Processor  13th Gen Intel(R) Core(TM) i5-1335U (1.30 GHz)
+RAM        16.0 GB (15.6 GB usable)
+
+Microsoft Windows [Version 10.0.26200.9974]
+1101443f0ef051c8cce776ad163189cc2b3a33f5

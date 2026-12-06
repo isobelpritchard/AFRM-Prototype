@@ -1,9 +1,3 @@
-"""Export the 'Test cases' sheet of AFRM_test_cases.xlsx to tools/cases.csv.
-
-Needs openpyxl (a development-only dependency; the AFRM program itself uses
-only the standard library). Usage:
-    python tools/export_cases.py docs/AFRM_test_cases.xlsx tools/cases.csv
-"""
 import csv
 import sys
 

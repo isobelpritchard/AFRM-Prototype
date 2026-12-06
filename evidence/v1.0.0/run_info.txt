@@ -1,0 +1,7 @@
+Run: 2026-12-06T20:56:30
+Label: v1.0.0
+Commit: 1101443
+Tags at commit: v1.0.0
+Python: 3.11.9
+Platform: Windows-10-10.0.26200-SP0
+Cases file: C:\Users\isobe\OneDrive - Blackpool and The Fylde College\modules\Year 3\1 aerospace application development\AFRM Prototype\tools\cases.csv

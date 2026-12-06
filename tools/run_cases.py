@@ -1,17 +1,3 @@
-"""Run the AFRM command-line test cases against any checkout of the project.
-
-Usage (from anywhere):
-    python tools/run_cases.py --repo <path to checkout> --label v1.0.0 [--out evidence]
-
-Reads tools/cases.csv (exported from AFRM_test_cases.xlsx), pipes each case's
-inputs into <repo>/src/main.py, saves the console output of every case to
-<out>/<label>/<TC>.txt, and writes <out>/<label>/results.csv and run_info.txt.
-
-Outcomes: PASS, FAIL, OBSERVED (characterisation cases with no pass/fail) and
-MANUAL (cases that need a person or another tool: screenshots, coverage,
-performance). The expected results in the CSV were written before the run;
-this script never edits them. Standard library only.
-"""
 import argparse
 import csv
 import datetime

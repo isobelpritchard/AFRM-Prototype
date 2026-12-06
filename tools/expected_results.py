@@ -1,13 +1,3 @@
-"""Independent derivation of the expected results, using exact decimal arithmetic.
-
-This script never runs the AFRM program. It recomputes every numeric expected
-value from the case inputs with Python's decimal module and compares it with
-the expected-result text in tools/cases.csv. A mismatch means the expected
-result in the spreadsheet is wrong (or the derivation is), and is investigated
-before the cases are frozen.
-
-Usage:  python tools/expected_results.py [tools/cases.csv]
-"""
 import csv
 import re
 import sys

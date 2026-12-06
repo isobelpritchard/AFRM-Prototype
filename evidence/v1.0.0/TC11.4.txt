@@ -1,0 +1,27 @@
+Current usable fuel (kg): Fuel flow (kg/h): Groundspeed (km/h): Remaining route distance (km): Planned fuel use (kg): Actual fuel used (kg): Reserve threshold (kg): 
+AFRM RESULTS (simulated data)
+
+Inputs
+  Current usable fuel:      1200.0 kg
+  Fuel flow:                99999999999999996973312221251036165947450327545502362648241750950346848435554075534196338404706251868027512415973882408182135734368278484639385041047239877871023591066789981811181813306167128854888448.0 kg/h
+  Groundspeed:              0.0 km/h
+  Remaining route distance: 99999999999999996973312221251036165947450327545502362648241750950346848435554075534196338404706251868027512415973882408182135734368278484639385041047239877871023591066789981811181813306167128854888448.0 km
+  Planned fuel use:         80.0 kg
+  Actual fuel used:         100.0 kg
+  Reserve threshold:        200.0 kg
+
+Endurance and range
+  Total endurance:              0.00 h
+  Endurance to threshold:       0.00 h
+  Range preserving threshold:   0.0 km
+  Time to route endpoint:       inf h
+
+Endpoint fuel
+  Fuel required to endpoint:    inf kg
+  Predicted fuel at endpoint:   -inf kg
+  Margin vs threshold:          -inf kg
+
+Fuel use comparison
+  Actual - planned:             +20.0 kg (more fuel used than planned)
+
+STATUS: Insufficient fuel to reach endpoint under the model
