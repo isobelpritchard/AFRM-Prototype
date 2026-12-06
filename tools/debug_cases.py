@@ -1,14 +1,3 @@
-"""Small entry point for stepping through the two key findings in a debugger.
-
-In VS Code, open this file, set breakpoints in src/status.py (line 16) and
-src/calculations.py (line 24), and run "Python: Current File" with an
-argument:  nan   or   float
-
-    nan    F-01: a NaN endpoint falls through assess_status to "Meets"
-    float  F-02: TC6.10 endpoint that equals the threshold on paper
-
-Usage:  python tools/debug_cases.py nan [--repo <path to checkout>]
-"""
 import argparse
 import sys
 from pathlib import Path

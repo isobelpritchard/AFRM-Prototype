@@ -1,0 +1,1 @@
+FuelStatus.MEETS_CRITERIA
