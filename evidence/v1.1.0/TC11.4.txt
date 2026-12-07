@@ -1,0 +1,2 @@
+Current usable fuel (kg): Fuel flow (kg/h): Groundspeed (km/h): Remaining route distance (km): Planned fuel use (kg): Actual fuel used (kg): Reserve threshold (kg): 
+Results cannot be shown: a calculated value is not finite (time to endpoint, fuel required, endpoint fuel, margin).
