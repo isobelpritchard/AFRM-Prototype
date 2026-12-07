@@ -1,0 +1,10 @@
+Current usable fuel (kg): Traceback (most recent call last):
+  File "C:\Users\isobe\source\repos\AFRM-v1.1.0\src\main.py", line 24, in <module>
+    main()
+  File "C:\Users\isobe\source\repos\AFRM-v1.1.0\src\main.py", line 11, in main
+    raw[field] = ui.ask(field)
+                 ^^^^^^^^^^^^^
+  File "C:\Users\isobe\source\repos\AFRM-v1.1.0\src\ui.py", line 9, in ask
+    return input(f"{label} ({unit}): ")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: EOF when reading a line

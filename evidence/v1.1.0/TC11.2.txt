@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\isobe\source\repos\AFRM-v1.1.0\src\status.py", line 18, in assess_status
+    raise ValueError("Endpoint fuel is not finite; status cannot be assessed.")
+ValueError: Endpoint fuel is not finite; status cannot be assessed.
