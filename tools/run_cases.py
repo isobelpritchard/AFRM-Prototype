@@ -150,6 +150,9 @@ def main():
             if tc in MANUAL:
                 results.append((tc, "MANUAL", MANUAL[tc], ""))
                 continue
+            if row["level"].startswith("Unit (pytest)"):
+                results.append((tc, "MANUAL", "Run by pytest: " + row["notes"], ""))
+                continue
             if tc in UNIT_CASES:
                 out, err = run_unit(repo, UNIT_CASES[tc]), None
             else:
