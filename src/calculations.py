@@ -1,9 +1,9 @@
+import math
 from models import FlightInputs
 
 
 def total_endurance_h(i: FlightInputs) -> float:
     return i.current_fuel_kg / i.fuel_flow_kg_h
-
 
 def endurance_to_threshold_h(i: FlightInputs) -> float:
     return max(0.0, (i.current_fuel_kg - i.reserve_threshold_kg) / i.fuel_flow_kg_h)
@@ -31,3 +31,19 @@ def margin_kg(i: FlightInputs) -> float:
 def fuel_use_difference_kg(i: FlightInputs) -> float:
     """Positive = more fuel used than planned, negative = less."""
     return i.actual_fuel_kg - i.planned_fuel_kg
+
+
+def check_results_finite(i: FlightInputs) -> None:
+    """Raise ValueError if any displayed result is not a finite number (CR-01)."""
+    figures = {
+        "total endurance": total_endurance_h(i),
+        "endurance to threshold": endurance_to_threshold_h(i),
+        "range": range_preserving_threshold_km(i),
+        "time to endpoint": time_to_endpoint_h(i),
+        "fuel required": fuel_required_kg(i),
+        "endpoint fuel": endpoint_fuel_kg(i),
+        "margin": margin_kg(i),
+    }
+    not_finite = [name for name, value in figures.items() if not math.isfinite(value)]
+    if not_finite:
+        raise ValueError("a calculated value is not finite (" + ", ".join(not_finite) + ")")

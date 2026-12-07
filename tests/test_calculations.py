@@ -66,3 +66,13 @@ def test_threshold_above_fuel_gives_zero_endurance_and_range():
     case = replace(EXAMPLE, reserve_threshold_kg=1500)
     assert calc.endurance_to_threshold_h(case) == 0
     assert calc.range_preserving_threshold_km(case) == 0
+
+
+def test_check_results_finite_accepts_normal_inputs():
+    calc.check_results_finite(EXAMPLE)  # must not raise
+
+
+def test_check_results_finite_names_the_non_finite_figures():
+    case = replace(EXAMPLE, fuel_flow_kg_h=1e-320)  # denormal flow overflows to infinity
+    with pytest.raises(ValueError, match="total endurance"):
+        calc.check_results_finite(case)

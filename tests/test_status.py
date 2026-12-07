@@ -1,4 +1,7 @@
+import math
 from dataclasses import replace
+
+import pytest
 
 from models import FlightInputs
 from status import FuelStatus, assess_status
@@ -29,3 +32,16 @@ def test_endpoint_exactly_zero_is_below_threshold_not_insufficient():
 def test_negative_endpoint_is_insufficient():
     case = replace(EXAMPLE, current_fuel_kg=399)  # endpoint = -1
     assert assess_status(case) == FuelStatus.INSUFFICIENT
+
+
+# CR-01, TC13.1: a non-finite endpoint must never produce a status
+def test_nan_endpoint_raises_instead_of_returning_a_status():
+    case = replace(EXAMPLE, current_fuel_kg=math.nan)
+    with pytest.raises(ValueError):
+        assess_status(case)
+
+
+def test_infinite_endpoint_raises_instead_of_returning_a_status():
+    case = replace(EXAMPLE, current_fuel_kg=math.inf, route_distance_km=math.inf)  # inf - inf
+    with pytest.raises(ValueError):
+        assess_status(case)

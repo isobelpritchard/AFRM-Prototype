@@ -37,3 +37,12 @@ def test_invalid_input_shows_message_and_no_results_until_corrected(monkeypatch,
     out = capsys.readouterr().out
     assert out.index("Groundspeed must be greater than zero") < out.index("AFRM RESULTS")
     assert out.count("AFRM RESULTS") == 1
+
+
+# CR-01, TC13.5: non-finite results are withheld and a message is shown
+def test_non_finite_result_shows_message_and_no_figures(capsys):
+    ui.show_results(replace(EXAMPLE, fuel_flow_kg_h=1e-320))
+    out = capsys.readouterr().out
+    assert "Results cannot be shown" in out
+    assert "AFRM RESULTS" not in out
+    assert "inf" not in out.lower().replace("finite", "")

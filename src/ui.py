@@ -25,6 +25,12 @@ def _fuel_use_text(difference: float) -> str:
 
 
 def show_results(i: FlightInputs) -> None:
+    try:
+        calc.check_results_finite(i)
+    except ValueError as error:
+        print(f"\nResults cannot be shown: {error}.")
+        return
+
     print("\nAFRM RESULTS (simulated data)")
 
     print("\nInputs")
