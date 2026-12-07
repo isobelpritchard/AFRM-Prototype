@@ -69,10 +69,27 @@ def test_threshold_above_fuel_gives_zero_endurance_and_range():
 
 
 def test_check_results_finite_accepts_normal_inputs():
-    calc.check_results_finite(EXAMPLE)  # must not raise
+    calc.check_results_finite(EXAMPLE) 
 
 
 def test_check_results_finite_names_the_non_finite_figures():
-    case = replace(EXAMPLE, fuel_flow_kg_h=1e-320)  # denormal flow overflows to infinity
+    case = replace(EXAMPLE, fuel_flow_kg_h=1e-320)  
     with pytest.raises(ValueError, match="total endurance"):
         calc.check_results_finite(case)
+
+
+def test_margin_is_exactly_zero_when_equal_within_tolerance():
+    case = FlightInputs(205.0, 61.1, 52.0, 157.2, 0, 0, 20.29)
+    assert calc.margin_kg(case) == 0.0
+
+
+@pytest.mark.parametrize("value, limit, expected", [
+    (5.0, 5.0, True),
+    (5.0 - 1e-12, 5.0, True),  
+    (5.0 - 1e-6, 5.0, False),    
+    (5.1, 5.0, True),
+    (-0.04, 0.0, False),
+    (0.0, 0.0, True),
+])
+def test_at_or_above(value, limit, expected):
+    assert calc.at_or_above(value, limit) is expected

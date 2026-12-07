@@ -1,9 +1,20 @@
 import math
+
 from models import FlightInputs
+
+
+REL_TOL = 1e-9
+ABS_TOL_KG = 1e-9
+
+
+def at_or_above(value: float, limit: float) -> bool:
+    """True if value >= limit, treating values equal within rounding error as equal."""
+    return value >= limit or math.isclose(value, limit, rel_tol=REL_TOL, abs_tol=ABS_TOL_KG)
 
 
 def total_endurance_h(i: FlightInputs) -> float:
     return i.current_fuel_kg / i.fuel_flow_kg_h
+
 
 def endurance_to_threshold_h(i: FlightInputs) -> float:
     return max(0.0, (i.current_fuel_kg - i.reserve_threshold_kg) / i.fuel_flow_kg_h)
@@ -25,8 +36,14 @@ def endpoint_fuel_kg(i: FlightInputs) -> float:
 
 
 def margin_kg(i: FlightInputs) -> float:
-    """Positive = above threshold, negative = below threshold."""
-    return endpoint_fuel_kg(i) - i.reserve_threshold_kg
+    """Positive = above threshold, negative = below threshold.
+
+    Exactly 0.0 when the endpoint equals the threshold within tolerance (CR-01).
+    """
+    endpoint = endpoint_fuel_kg(i)
+    if math.isclose(endpoint, i.reserve_threshold_kg, rel_tol=REL_TOL, abs_tol=ABS_TOL_KG):
+        return 0.0
+    return endpoint - i.reserve_threshold_kg
 
 def fuel_use_difference_kg(i: FlightInputs) -> float:
     """Positive = more fuel used than planned, negative = less."""
