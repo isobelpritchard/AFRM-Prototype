@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AFRM F-01 (nan)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/debug_cases.py",
+      "args": ["nan"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "AFRM F-02 (float)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/debug_cases.py",
+      "args": ["float"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

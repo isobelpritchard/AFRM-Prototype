@@ -142,3 +142,14 @@ An endpoint fuel exactly equal to the threshold meets the criteria. An endpoint 
 - Planned and actual fuel use are measured over the same simulated 0.5-hour interval.
 - If the threshold is above the current fuel, endurance to the threshold and the range are reported as 0 rather than negative values.
 - Any invalid input stops all dependent calculations, so no misleading predictions are displayed.
+
+## Version and Change History
+
+Current version: **v1.1.0**.
+
+| Version | Commit or tag | Description                                                                                                           |
+| ------- | ------------- | --------------------------------------------------------------------------------------------------------------------- |
+| v1.0.0  | tag `v1.0.0`  | Assignment 1 prototype, the controlled baseline for testing                                                           |
+| v1.1.0  | tag `v1.1.0`  | CR-01: numerically safe status decision (tolerant equality at the threshold, fail-safe handling of non-finite values) |
+
+The change record is `docs/CR-01.md`. Test plan, cases and requirements are in `docs/`; the case runner is in `tools/`; test evidence is in `evidence/`.
